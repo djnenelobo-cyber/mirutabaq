@@ -20,22 +20,55 @@
   opacity: 0.95;
 }
 
+/* Mensaje de Error */
+.error-message {
+  background-color: rgba(255, 107, 107, 0.9);
+  color: white;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .search-form {
   display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  grid-template-columns: 1fr auto 1fr auto;
   gap: 1rem;
   margin-top: 1.5rem;
+  align-items: flex-end;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
+  position: relative;
 }
 
 .form-group label {
   margin-bottom: 0.5rem;
   font-weight: 600;
   font-size: 0.9rem;
+  text-align: left;
+}
+
+/* Input Wrapper con botón de ubicación */
+.input-wrapper {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  position: relative;
 }
 
 .form-input {
@@ -46,6 +79,12 @@
   background-color: rgba(255, 255, 255, 0.95);
   color: #333;
   transition: all 0.3s ease;
+  flex: 1;
+  width: 100%;
+}
+
+.form-input::placeholder {
+  color: #999;
 }
 
 .form-input:focus {
@@ -57,8 +96,140 @@
 .form-input:disabled {
   background-color: rgba(255, 255, 255, 0.6);
   cursor: not-allowed;
+  opacity: 0.7;
 }
 
+/* Botón de Ubicación */
+.location-btn {
+  padding: 0.75rem 0.9rem;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #667eea;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.location-btn:hover:not(:disabled) {
+  background-color: white;
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.3);
+}
+
+.location-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.location-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Botón de Intercambiar */
+.swap-btn {
+  padding: 0.75rem 0.9rem;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #667eea;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.swap-btn:hover:not(:disabled) {
+  background-color: white;
+  transform: rotate(180deg);
+}
+
+.swap-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Lista de Sugerencias */
+.suggestions-list {
+  list-style: none;
+  margin: 0.5rem 0 0 0;
+  padding: 0;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  max-height: 300px;
+  overflow-y: auto;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.suggestion-item {
+  padding: 0.75rem 1rem;
+  color: #333;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.suggestion-item:hover {
+  background-color: #f5f5f5;
+  padding-left: 1.5rem;
+}
+
+.suggestion-item:focus {
+  background-color: #667eea;
+  color: white;
+}
+
+.place-icon {
+  font-size: 1.2rem;
+  min-width: 24px;
+}
+
+.place-name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.place-area {
+  font-size: 0.8rem;
+  color: #999;
+  padding: 0.25rem 0.5rem;
+  background-color: #f0f0f0;
+  border-radius: 4px;
+}
+
+.suggestion-item:hover .place-area {
+  background-color: #e0e0e0;
+}
+
+.suggestion-item:focus .place-area {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+/* Botón de Búsqueda */
 .search-button {
   padding: 0.75rem 2rem;
   background-color: #ff6b6b;
@@ -69,7 +240,11 @@
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
-  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
 }
 
 .search-button:hover:not(:disabled) {
@@ -85,23 +260,131 @@
 .search-button:disabled {
   background-color: #ccc;
   cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Spinner de carga */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Texto de información */
+.info-text {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  opacity: 0.9;
+  margin-bottom: 0;
+}
+
+/* Responsivo - Tablet */
+@media (max-width: 1024px) {
+  .search-form {
+    grid-template-columns: 1fr auto 1fr auto;
+  }
 }
 
 /* Responsivo - Móvil */
 @media (max-width: 768px) {
-  .search-form {
-    grid-template-columns: 1fr;
-  }
-
-  .search-button {
-    align-self: stretch;
+  .search-route {
+    padding: 1.5rem;
   }
 
   .search-route h1 {
     font-size: 1.8rem;
   }
 
-  .search-route {
-    padding: 1.5rem;
+  .search-route .subtitle {
+    font-size: 1rem;
+  }
+
+  .search-form {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    align-items: stretch;
+  }
+
+  .input-wrapper {
+    width: 100%;
+  }
+
+  .form-input {
+    width: 100%;
+  }
+
+  .search-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .swap-btn {
+    display: none;
+  }
+
+  .location-btn {
+    width: 100%;
+  }
+
+  .form-group label {
+    font-size: 0.85rem;
+  }
+
+  .suggestions-list {
+    max-height: 250px;
+  }
+
+  .suggestion-item {
+    padding: 0.6rem 0.75rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* Responsivo - Móvil muy pequeño */
+@media (max-width: 480px) {
+  .search-route h1 {
+    font-size: 1.5rem;
+  }
+
+  .search-form {
+    gap: 0.5rem;
+  }
+
+  .form-input {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  .location-btn {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0.65rem;
+  }
+
+  .search-button {
+    padding: 0.65rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .info-text {
+    font-size: 0.8rem;
+    margin-top: 0.75rem;
+  }
+
+  .place-name {
+    font-size: 0.95rem;
+  }
+
+  .place-area {
+    font-size: 0.7rem;
   }
 }
