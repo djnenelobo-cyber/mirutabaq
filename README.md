@@ -1,57 +1,38 @@
-# MiRutaBAQ 🚌
+# MiRutaQuilla - Lanzamiento Oficial 🚀
 
-**Aplicación de Transporte Público para Barranquilla, Colombia**
+**Creador**: Jhonnys Rubio Rubio
 
-## 📱 Descripción
+¡Felicidades! Tu aplicación está lista para producción. Sigue esta guía para tener tu URL pública en minutos.
 
-MiRutaBAQ es una aplicación web y móvil que facilita a los barranquilleros encontrar rutas de transporte público de forma rápida, intuitiva y confiable.
+## 1. 📥 Descargar el Código
+Haz clic en el icono de la **Nube con flecha (Download)** en la parte superior derecha de Firebase Studio. Se descargará un archivo llamado `mirutaquilla.zip`.
 
-### Características Principales
-- ✅ Búsqueda de rutas en tiempo real
-- ✅ Información de paradas y horarios
-- ✅ Interfaz optimizada para móviles
-- ✅ Mapas interactivos
-- ✅ Historial de rutas favoritas
-- ✅ Estimación de tiempo de llegada
+## 2. 🐙 Subir a GitHub
+1. Ve a tu nuevo repositorio: **[https://github.com/new](https://github.com/new)**.
+2. Ponle el nombre `mirutaquilla` y créalo.
+3. Sube todos los archivos (asegúrate de incluir la carpeta `public` que contiene el manifiesto).
+4. Haz clic en **"Commit changes"**.
 
-## 🏗️ Estructura del Proyecto
+## 3. 🚀 Publicar en Firebase App Hosting
+1. Ve a la [Consola de Firebase](https://console.firebase.google.com/).
+2. Entra en tu proyecto `studio-5590488841-19686`.
+3. En el menú lateral: **Compilación (Build) > App Hosting**.
+4. Haz clic en **Comenzar (Get Started)**.
+5. **Región**: Selecciona **us-central1 (Iowa)**.
+6. **Configuración de Despliegue**:
+   - **Rama activa**: `main`.
+   - **Directorio raíz**: `/`.
+7. **Configura tu backend**: Ponle el nombre `mirutaquilla`.
+8. **Asocia una app web**: Selecciona **"Crear una app web nueva"**.
+9. Haz clic en **Finalizar e Implementar**.
 
-```
-mirutabaq/
-├── frontend/           # React App (Web & Mobile)
-├── backend/            # Node.js Express API
-├── data/               # Datos de rutas y paradas
-├── docs/               # Documentación
-└── tests/              # Tests QA
-```
+---
 
-## 🚀 Instalación
+### ✨ Características de MiRutaQuilla
+- **Identidad**: Logo tricolor oficial y autoría de Jhonnys Rubio Rubio.
+- **PWA**: Instalable en Android e iOS como una App nativa.
+- **Inteligencia**: Buscador de rutas con IA y asistente de transporte.
+- **Clima**: Alertas meteorológicas en tiempo real de Barranquilla.
+- **Seguridad**: Historial de trayectos y compartir ubicación en vivo.
 
-### Backend
-```bash
-cd backend
-npm install
-npm start
-```
-
-### Frontend
-```bash
-cd frontend
-npm install
-npm start
-```
-
-## 📊 Tecnologías
-
-- **Frontend:** React 18, Tailwind CSS, Leaflet Maps
-- **Backend:** Node.js, Express, SQLite
-- **Mobile:** React Native / PWA
-- **Testing:** Jest, Cypress
-
-## 👥 Contribuidores
-
-- QA Team - Barranquilla
-
-## 📄 Licencia
-
-MIT
+© 2024 MiRutaQuilla - Desarrollado por Jhonnys Rubio Rubio.

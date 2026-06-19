@@ -1,0 +1,12 @@
+# Configuración para Firebase App Hosting
+# Este archivo le dice a Firebase cómo ejecutar tu aplicación Next.js
+
+runConfig:
+  maxInstances: 2
+  memoryPerInstanceMiB: 512
+  cpuPerInstance: 1
+
+# Si necesitas variables de entorno privadas, se añaden aquí
+# env:
+#   - variable: MY_SECRET
+#     secret: my-secret-resource-name

@@ -1,0 +1,87 @@
+
+{
+  "entities": {
+    "UserProfile": {
+      "title": "Perfil de Usuario",
+      "description": "Información del usuario en MiRutaQuilla",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phoneNumber": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "registrationDate": { "type": "string", "format": "date-time" },
+        "locationPermission": { "type": "boolean" },
+        "historyEnabled": { "type": "boolean", "description": "Activar/Desactivar historial de trayectos" },
+        "lastKnownLocation": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "timestamp": { "type": "string", "format": "date-time" },
+            "address": { "type": "string" }
+          }
+        }
+      },
+      "required": ["fullName", "email"]
+    },
+    "Trip": {
+      "title": "Trayecto",
+      "description": "Registro de un recorrido realizado",
+      "type": "object",
+      "properties": {
+        "startTime": { "type": "string", "format": "date-time" },
+        "endTime": { "type": "string", "format": "date-time" },
+        "routeName": { "type": "string" },
+        "originName": { "type": "string" },
+        "destinationName": { "type": "string" },
+        "distanceKm": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "path": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "lat": { "type": "number" },
+              "lng": { "type": "number" },
+              "timestamp": { "type": "string", "format": "date-time" }
+            }
+          }
+        }
+      }
+    },
+    "NotificationSettings": {
+      "title": "Ajustes de Notificaciones",
+      "description": "Preferencias de alertas del usuario",
+      "type": "object",
+      "properties": {
+        "routeAlerts": { "type": "boolean" },
+        "busRouteChanges": { "type": "boolean" },
+        "transmetroNews": { "type": "boolean" },
+        "favoriteReminders": { "type": "boolean" },
+        "weatherAlerts": { "type": "boolean" },
+        "rainAlerts": { "type": "boolean" },
+        "heatAlerts": { "type": "boolean" },
+        "windAlerts": { "type": "boolean" }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["password", "google.com"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "#/backend/entities/UserProfile",
+      "description": "Documento principal del perfil de usuario"
+    },
+    "/users/{userId}/trips/{tripId}": {
+      "schema": "#/backend/entities/Trip",
+      "description": "Historial de trayectos del usuario"
+    },
+    "/users/{userId}/settings/notifications": {
+      "schema": "#/backend/entities/NotificationSettings",
+      "description": "Preferencias de alertas"
+    }
+  }
+}
